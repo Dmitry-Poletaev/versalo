@@ -23,3 +23,9 @@ Invalid inputs produce field-level error messages and do not emit analytics even
 Local Chromium/Playwright checks passed for: exact headline; three benefit cards; pricing; no horizontal overflow at 320, 375, 390, 768, 1024 and 1440 px; required metadata; local 1200×630 OG image; required and invalid input handling; focus on invalid input; valid submission without navigation; exact analytics event without personal information; no duplicate event; no script errors or external requests. The form was also checked with JavaScript disabled.
 
 The HTML was loaded directly into a Chromium test page because navigation to local URLs was restricted in the test environment. Public hosting, live asset URLs, and the mobile PageSpeed score must still be verified after deployment.
+
+## Interactive store preview
+
+Select French, Spanish, or German to translate the preview product name, cart label, and language label. The selected language is highlighted; all three controls support keyboard activation. Translations are local and require no APIs or dependencies.
+
+Run `node --test tests/preview.test.mjs` with Node.js 22+ and Google Chrome installed. Set `CHROME_PATH` if Chrome is installed elsewhere. The browser test checks all three languages at 1440px and 390px, keyboard activation, overflow, signup validation, analytics deduplication, and absence of external requests. Set `PREVIEW_SCREENSHOT` to an output PNG path to capture the mobile preview.
